@@ -219,6 +219,12 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   color: #f1eff8;
 }
 .feat p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #a5a3c9; }
+.feat .aside {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #8f8db8;
+}
 
 /* Evolution section */
 .evolution { position: relative; padding-block: 124px 56px; overflow-x: clip; }
