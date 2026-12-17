@@ -18,9 +18,23 @@
     bars.style.backgroundImage = 'url("assets/' + (m ? 'hero-bg-mobile-ext' : 'hero-bg-ext') + '.webp")';
     bars.style.backgroundSize = dw.toFixed(1) + 'px ' + (ext * scale).toFixed(1) + 'px';
     bars.style.backgroundPosition = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
+
+    // Soften the baked floor line: start dissolving before hero bottom,
+    // then fall off like light beams instead of a hard cut.
     var bottom = hero.offsetTop + hh;
-    var fade = m ? 900 : 1300;
-    var mask = 'linear-gradient(to bottom, rgba(0,0,0,1) 0, rgba(0,0,0,1) ' + bottom + 'px, rgba(0,0,0,0.62) ' + (bottom + fade * 0.35).toFixed(0) + 'px, rgba(0,0,0,0.28) ' + (bottom + fade * 0.68).toFixed(0) + 'px, rgba(0,0,0,0) ' + (bottom + fade) + 'px)';
+    var lead = m ? 180 : 260;
+    var fade = m ? 1200 : 1700;
+    var start = Math.max(0, bottom - lead);
+    var mask = [
+      'linear-gradient(to bottom',
+      'rgba(0,0,0,1) 0',
+      'rgba(0,0,0,1) ' + start + 'px',
+      'rgba(0,0,0,0.72) ' + (start + fade * 0.14).toFixed(0) + 'px',
+      'rgba(0,0,0,0.42) ' + (start + fade * 0.32).toFixed(0) + 'px',
+      'rgba(0,0,0,0.2) ' + (start + fade * 0.52).toFixed(0) + 'px',
+      'rgba(0,0,0,0.08) ' + (start + fade * 0.74).toFixed(0) + 'px',
+      'rgba(0,0,0,0) ' + (start + fade).toFixed(0) + 'px)'
+    ].join(', ');
     bars.style.webkitMaskImage = mask;
     bars.style.maskImage = mask;
   }
