@@ -54,11 +54,12 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .topnav a { font-size: 15px; font-weight: 600; color: #cfceea; }
 .topnav a:hover { color: #fff; }
 
-/* Hero */
+/* Hero — no own background image. .bars paints one continuous wall through
+   the hero and below so the section edge cannot cut the beams. */
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--ink) url("assets/hero-bg.webp") center / cover no-repeat;
+  background: transparent;
 }
 .hero-grid {
   position: relative;
@@ -457,7 +458,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards .cc2 { width: 64%; right: -4%; bottom: 2%; rotate: 11deg; z-index: 2; }
 .cta-cards .cc3 { width: 76%; left: 12%; bottom: -4%; rotate: -2deg; z-index: 3; }
 
-/* Hero bars continuing down the page as soft light beams */
+/* Continuous hero wall — same sharp beams through the section edge, then fade.
+   CSS fallback until bars.js locks size/position to the hero box. */
 .bars {
   position: absolute;
   left: 0; right: 0;
@@ -465,33 +467,11 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   height: 2800px;
   z-index: 0;
   pointer-events: none;
-  background-repeat: no-repeat;
-  /* Full strength through the hero so its bottom edge blends into the beams below;
-     the mask in bars.js takes over and eases them out down the page. */
+  background: url("assets/hero-bg-ext.webp") center top / cover no-repeat;
   opacity: 1;
 }
-/* Soft bloom where the hero wall dissolves into the light beams */
-.bars::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0;
-  top: var(--hb, 692px);
-  height: 520px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 56% at 58% 34%, rgba(190, 172, 246, 0.26), rgba(140, 120, 214, 0.10) 48%, rgba(140, 120, 214, 0) 76%),
-    radial-gradient(ellipse 32% 60% at 22% 34%, rgba(150, 130, 225, 0.12), rgba(150, 130, 225, 0) 70%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 62%, transparent 100%);
-  mix-blend-mode: screen;
-  animation: beam-breathe 9s ease-in-out infinite;
-}
-@keyframes beam-breathe {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bars::before { animation: none; }
+@media (max-width: 900px) {
+  .bars { background-image: url("assets/hero-bg-mobile-ext.webp"); }
 }
 
 /* Atmosphere below the hero */
@@ -660,7 +640,6 @@ main { position: relative; overflow: clip; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero { background-image: url("assets/hero-bg-mobile.webp"); background-position: center; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding-block: 56px 56px; }
   .hero-copy { max-width: 560px; }
   .fan { width: min(640px, 104%); margin-inline: auto; }
