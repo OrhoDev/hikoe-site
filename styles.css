@@ -30,12 +30,18 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--body);
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  /* One wallpaper for the whole page — no second beam system. */
+  background-color: var(--ink);
+  background-image: url("assets/hero-bg.webp?v=18");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
@@ -84,11 +90,11 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   border-color: #1d1136;
 }
 
-/* Hero keeps its own crisp art. Page beams below are a separate sharp SVG. */
+/* Hero sits on the shared body wallpaper. */
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--ink) url("assets/hero-bg.webp?v=17") center / cover no-repeat;
+  background: transparent;
 }
 .hero-grid {
   position: relative;
@@ -487,24 +493,17 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards .cc2 { width: 52%; right: 2%; bottom: 8%; rotate: 10deg; z-index: 2; }
 .cta-cards .cc3 { width: 62%; left: 18%; bottom: 2%; rotate: -2deg; z-index: 3; }
 
-/* Sharp vector beams under the hero — no scaled/blurred webp extension. */
-.bars {
-  position: absolute;
-  left: 0; right: 0;
-  top: 0;
-  height: 1600px;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    url("assets/beams.svg?v=17") center top / 100% auto no-repeat;
-  opacity: 0.92;
-}
+/* Old multi-layer beam systems retired — body wallpaper is the only backdrop. */
+.bars { display: none; }
+
 @media (max-width: 900px) {
-  .hero { background-image: url("assets/hero-bg-mobile.webp?v=17"); }
-  .bars { height: 1200px; opacity: 0.85; }
+  body {
+    background-image: url("assets/hero-bg-mobile.webp?v=18");
+    background-attachment: scroll;
+  }
 }
 
-/* Atmosphere below the hero */
+/* Soft star dust only — no competing purple wash */
 main { position: relative; overflow: clip; }
 .hero { position: relative; z-index: 1; }
 .evolution, .roster, .setup { position: relative; z-index: 1; }
@@ -515,16 +514,7 @@ main { position: relative; overflow: clip; }
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 22% at 78% 24%, rgba(118, 100, 176, 0.26), rgba(118, 100, 176, 0) 70%),
-    radial-gradient(ellipse 55% 20% at 30% 62%, rgba(118, 100, 176, 0.22), rgba(118, 100, 176, 0) 70%),
-    radial-gradient(ellipse 50% 16% at 60% 92%, rgba(130, 104, 190, 0.16), rgba(130, 104, 190, 0) 70%),
-    linear-gradient(168deg,
-      #181129 0%, #181129 14%,
-      #1e1536 26%, #1e1536 40%,
-      #181129 50%,
-      #1c1332 62%, #1c1332 74%,
-      #160f26 86%, #160f26 100%);
+  background: transparent;
 }
 .atmos-stars { position: absolute; left: 0; right: 0; top: 0; height: 50%; }
 .atmos-stars.s1 {
@@ -629,7 +619,12 @@ main { position: relative; overflow: clip; }
 }
 
 /* Footer */
-.site-footer { border-top: 1px solid var(--line); }
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: rgba(24, 17, 41, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; padding-block: 20px; flex-wrap: wrap; }
 .foot-brand { font-family: var(--heading); font-weight: 800; font-size: 16px; color: var(--text); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
