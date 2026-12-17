@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hikoe | Roll your favorites and level them up in voice chat</title>
-  <meta name="description" content="Every minute you hang out with friends pumps Ki into your cards, taking them from fresh Base drops all the way to Ethereal.">
+  <title>Hikoe | Collect anime cards. Evolve them in voice.</title>
+  <meta name="description" content="Just hang out in Discord voice with friends and your cards pick up Ki on their own, evolving all the way to Ethereal.">
   <meta name="theme-color" content="#2b1c48">
   <link rel="preload" href="assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/cards/gojo-base.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/cards/gojo-awakened.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/cards/gojo-ascended.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/cards/gojo-radiant.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/cards/gojo-mythic.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="styles.css">
-  <meta property="og:title" content="Hikoe | Roll your favorites and level them up in voice chat">
-  <meta property="og:description" content="Every minute you hang out with friends pumps Ki into your cards, taking them from fresh Base drops all the way to Ethereal.">
+  <meta property="og:title" content="Hikoe | Collect anime cards. Evolve them in voice.">
+  <meta property="og:description" content="Just hang out in Discord voice with friends and your cards pick up Ki on their own, evolving all the way to Ethereal.">
   <meta property="og:image" content="assets/icon.png">
   <meta property="og:type" content="website">
 </head>
@@ -31,8 +36,8 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>Roll your favorites and level them up right in voice chat!</h1>
-          <p>Every minute you hang out with friends pumps Ki into your cards, taking them from fresh Base drops all the way to Ethereal.</p>
+          <h1><span>Collect anime cards.</span> <span>Evolve them in voice.</span></h1>
+          <p>Just hang out in Discord voice with friends and your cards pick up Ki on their own, evolving all the way to Ethereal.</p>
           <div class="cta">
             <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1458169762650521683&permissions=313344&scope=bot%20applications.commands&integration_type=0" rel="noopener">Add Hikoe to Discord</a>
             <a class="quiet-link" href="https://discord.gg/vVDNUeaT7r" rel="noopener">Hop in the Discord</a>
@@ -49,15 +54,33 @@
 
     <section class="tiers">
       <div class="wrap">
-        <h2>Six tiers, and every upgrade hits harder!</h2>
-        <ol class="tier-row">
-          <li class="t-base"><img src="assets/cards/frieren-base.webp" alt="Frieren card in Base tier" width="800" height="1060" loading="lazy"><span>Base</span></li>
-          <li class="t-awakened"><img src="assets/cards/rem-awakened.webp" alt="Rem card in Awakened tier" width="800" height="1060" loading="lazy"><span>Awakened</span></li>
-          <li class="t-ascended"><img src="assets/cards/zoro-ascended.webp" alt="Roronoa Zoro card in Ascended tier" width="800" height="1060" loading="lazy"><span>Ascended</span></li>
-          <li class="t-radiant"><img src="assets/cards/levi-radiant.webp" alt="Levi Ackerman card in Radiant tier" width="800" height="1060" loading="lazy"><span>Radiant</span></li>
-          <li class="t-mythic"><img src="assets/cards/makima-mythic.webp" alt="Makima card in Mythic tier" width="800" height="1060" loading="lazy"><span>Mythic</span></li>
-          <li class="t-ethereal"><img src="assets/cards/gojo-ethereal.webp" alt="Satoru Gojo card in Ethereal tier" width="800" height="1060" loading="lazy"><span>Ethereal</span></li>
-        </ol>
+        <h2>Watch a card evolve.</h2>
+        <div class="evo" id="evo" data-tier="5">
+          <div class="evo-stage">
+            <div class="evo-aura" aria-hidden="true"></div>
+            <div class="evo-burst" aria-hidden="true"></div>
+            <div class="evo-cards">
+              <img class="evo-card is-back" src="assets/cards/gojo-base.webp" alt="" aria-hidden="true" width="800" height="1060">
+              <img class="evo-card is-front" src="assets/cards/gojo-ethereal.webp" alt="Satoru Gojo card, Ethereal tier" width="800" height="1060">
+            </div>
+            <div class="evo-flash" aria-hidden="true"></div>
+          </div>
+          <div class="evo-panel">
+            <p class="evo-tier" aria-live="polite"><span class="evo-step">6 / 6</span><span class="evo-name">Ethereal</span></p>
+            <div class="ki" aria-hidden="true">
+              <span class="ki-label">Ki</span>
+              <div class="ki-track"><div class="ki-fill"></div></div>
+            </div>
+            <div class="evo-picker" role="group" aria-label="Pick a tier">
+              <button type="button" data-tier="0"><span>Base</span></button>
+              <button type="button" data-tier="1"><span>Awakened</span></button>
+              <button type="button" data-tier="2"><span>Ascended</span></button>
+              <button type="button" data-tier="3"><span>Radiant</span></button>
+              <button type="button" data-tier="4"><span>Mythic</span></button>
+              <button type="button" data-tier="5" aria-pressed="true"><span>Ethereal</span></button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -75,5 +98,6 @@
       </nav>
     </div>
   </footer>
+  <script src="evolution.js" defer></script>
 </body>
 </html>
