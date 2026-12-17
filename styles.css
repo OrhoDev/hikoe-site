@@ -84,12 +84,11 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   border-color: #1d1136;
 }
 
-/* Hero — no own background image. .bars paints one continuous wall through
-   the hero and below so the section edge cannot cut the beams. */
+/* Hero keeps its own crisp art. Page beams below are a separate sharp SVG. */
 .hero {
   position: relative;
   overflow: hidden;
-  background: transparent;
+  background: var(--ink) url("assets/hero-bg.webp?v=17") center / cover no-repeat;
 }
 .hero-grid {
   position: relative;
@@ -488,20 +487,21 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards .cc2 { width: 52%; right: 2%; bottom: 8%; rotate: 10deg; z-index: 2; }
 .cta-cards .cc3 { width: 62%; left: 18%; bottom: 2%; rotate: -2deg; z-index: 3; }
 
-/* Continuous hero wall — same sharp beams through the section edge, then fade.
-   CSS fallback until bars.js locks size/position to the hero box. */
+/* Sharp vector beams under the hero — no scaled/blurred webp extension. */
 .bars {
   position: absolute;
   left: 0; right: 0;
   top: 0;
-  height: 2800px;
+  height: 1600px;
   z-index: 0;
   pointer-events: none;
-  background: url("assets/hero-bg-ext.webp?v=16") center top / cover no-repeat;
-  opacity: 1;
+  background:
+    url("assets/beams.svg?v=17") center top / 100% auto no-repeat;
+  opacity: 0.92;
 }
 @media (max-width: 900px) {
-  .bars { background-image: url("assets/hero-bg-mobile-ext.webp?v=16"); }
+  .hero { background-image: url("assets/hero-bg-mobile.webp?v=17"); }
+  .bars { height: 1200px; opacity: 0.85; }
 }
 
 /* Atmosphere below the hero */

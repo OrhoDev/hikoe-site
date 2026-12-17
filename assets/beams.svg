@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2400" viewBox="0 0 1920 2400" preserveAspectRatio="xMidYMin slice" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.05" fill="#24163f" fill-opacity="0.42"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="vertFade">
+      <rect width="1920" height="2400" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <rect width="1920" height="2400" fill="#2b1c48"/>
+  <g transform="translate(0,0) skewX(-12)" mask="url(#vertFade)">
+    <rect x="480" y="-240" width="200" height="3000" fill="#352652"/>
+    <rect x="700" y="-240" width="280" height="3000" fill="#4d3d72"/>
+    <rect x="1000" y="-240" width="250" height="3000" fill="#675891"/>
+    <rect x="1270" y="-240" width="310" height="3000" fill="#56467e"/>
+    <rect x="1600" y="-240" width="260" height="3000" fill="#433563"/>
+    <rect x="1900" y="-240" width="220" height="3000" fill="#3a2a58"/>
+    <rect x="700" y="-240" width="1420" height="3000" fill="url(#dots)"/>
+  </g>
+</svg>
