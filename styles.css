@@ -41,56 +41,72 @@ body {
   -webkit-font-smoothing: antialiased;
   background: transparent;
 }
-/* One wallpaper in page space (not viewport). Mask fades it out past Evolve. */
+/* Hero art at natural height + continuing dots. Fade starts early near Evolve. */
 .page-wall {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 1950px;
+  height: 2800px;
   z-index: 0;
   pointer-events: none;
-  background: url("assets/hero-bg.webp?v=22") center top / cover no-repeat;
+  background-image:
+    url("assets/hero-bg.webp?v=23"),
+    radial-gradient(circle, rgba(36, 22, 63, 0.48) 1.05px, transparent 1.25px);
+  background-size: 100% auto, 9px 9px;
+  background-repeat: no-repeat, repeat;
+  background-position: center top, 0 0;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0,
-    #000 460px,
-    rgba(0, 0, 0, 0.58) 860px,
-    rgba(0, 0, 0, 0.28) 1280px,
-    rgba(0, 0, 0, 0.1) 1580px,
-    transparent 1780px
+    #000 280px,
+    rgba(0, 0, 0, 0.55) 520px,
+    rgba(0, 0, 0, 0.28) 720px,
+    rgba(0, 0, 0, 0.14) 1100px,
+    rgba(0, 0, 0, 0.08) 1700px,
+    rgba(0, 0, 0, 0.04) 2200px,
+    transparent 2650px
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0,
-    #000 460px,
-    rgba(0, 0, 0, 0.58) 860px,
-    rgba(0, 0, 0, 0.28) 1280px,
-    rgba(0, 0, 0, 0.1) 1580px,
-    transparent 1780px
+    #000 280px,
+    rgba(0, 0, 0, 0.55) 520px,
+    rgba(0, 0, 0, 0.28) 720px,
+    rgba(0, 0, 0, 0.14) 1100px,
+    rgba(0, 0, 0, 0.08) 1700px,
+    rgba(0, 0, 0, 0.04) 2200px,
+    transparent 2650px
   );
 }
 @media (max-width: 900px) {
   .page-wall {
-    height: 1600px;
-    background-image: url("assets/hero-bg-mobile.webp?v=22");
+    height: 2200px;
+    background-image:
+      url("assets/hero-bg-mobile.webp?v=23"),
+      radial-gradient(circle, rgba(36, 22, 63, 0.48) 1.05px, transparent 1.25px);
+    background-size: 100% auto, 9px 9px;
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0,
-      #000 380px,
-      rgba(0, 0, 0, 0.52) 720px,
-      rgba(0, 0, 0, 0.24) 1080px,
-      rgba(0, 0, 0, 0.08) 1320px,
-      transparent 1480px
+      #000 240px,
+      rgba(0, 0, 0, 0.5) 440px,
+      rgba(0, 0, 0, 0.24) 620px,
+      rgba(0, 0, 0, 0.12) 960px,
+      rgba(0, 0, 0, 0.06) 1400px,
+      rgba(0, 0, 0, 0.03) 1750px,
+      transparent 2050px
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0,
-      #000 380px,
-      rgba(0, 0, 0, 0.52) 720px,
-      rgba(0, 0, 0, 0.24) 1080px,
-      rgba(0, 0, 0, 0.08) 1320px,
-      transparent 1480px
+      #000 240px,
+      rgba(0, 0, 0, 0.5) 440px,
+      rgba(0, 0, 0, 0.24) 620px,
+      rgba(0, 0, 0, 0.12) 960px,
+      rgba(0, 0, 0, 0.06) 1400px,
+      rgba(0, 0, 0, 0.03) 1750px,
+      transparent 2050px
     );
   }
 }
