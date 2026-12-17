@@ -32,6 +32,7 @@ html {
   background: var(--ink);
 }
 body {
+  position: relative;
   margin: 0;
   color: var(--text);
   font-family: var(--body);
@@ -39,23 +40,54 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   background: transparent;
-  --wall-opacity: 1;
 }
-/* Wallpaper lives on body so main's overflow:clip can't trap it.
-   Opacity is driven by scroll in bars.js (--wall-opacity). */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
+/* One wallpaper in page space (not viewport). Mask fades it out by Evolve/roster. */
+.page-wall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1700px;
   z-index: 0;
   pointer-events: none;
-  opacity: var(--wall-opacity);
-  background: url("assets/hero-bg.webp?v=20") center top / cover no-repeat;
-  transition: opacity 0.05s linear;
+  background: url("assets/hero-bg.webp?v=21") center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 420px,
+    rgba(0, 0, 0, 0.55) 760px,
+    rgba(0, 0, 0, 0.22) 1100px,
+    transparent 1500px
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 420px,
+    rgba(0, 0, 0, 0.55) 760px,
+    rgba(0, 0, 0, 0.22) 1100px,
+    transparent 1500px
+  );
 }
 @media (max-width: 900px) {
-  body::before {
-    background-image: url("assets/hero-bg-mobile.webp?v=20");
+  .page-wall {
+    height: 1400px;
+    background-image: url("assets/hero-bg-mobile.webp?v=21");
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 360px,
+      rgba(0, 0, 0, 0.5) 640px,
+      rgba(0, 0, 0, 0.18) 960px,
+      transparent 1250px
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 360px,
+      rgba(0, 0, 0, 0.5) 640px,
+      rgba(0, 0, 0, 0.18) 960px,
+      transparent 1250px
+    );
   }
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -507,8 +539,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards .cc1 { width: 52%; left: 4%; bottom: 6%; rotate: -11deg; z-index: 1; }
 .cta-cards .cc2 { width: 52%; right: 2%; bottom: 8%; rotate: 10deg; z-index: 2; }
 .cta-cards .cc3 { width: 62%; left: 18%; bottom: 2%; rotate: -2deg; z-index: 3; }
-
-.bars { display: none; }
 
 /* Soft star dust only — no competing purple wash */
 main { position: relative; z-index: 1; overflow: clip; }
