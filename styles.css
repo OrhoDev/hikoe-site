@@ -497,11 +497,11 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   height: 2800px;
   z-index: 0;
   pointer-events: none;
-  background: url("assets/hero-bg-ext.webp?v=15") center top / cover no-repeat;
+  background: url("assets/hero-bg-ext.webp?v=16") center top / cover no-repeat;
   opacity: 1;
 }
 @media (max-width: 900px) {
-  .bars { background-image: url("assets/hero-bg-mobile-ext.webp?v=15"); }
+  .bars { background-image: url("assets/hero-bg-mobile-ext.webp?v=16"); }
 }
 
 /* Atmosphere below the hero */
