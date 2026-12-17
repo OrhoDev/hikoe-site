@@ -157,17 +157,21 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   align-items: center;
 }
 .evo-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 88px; }
-.roster-grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 80px; }
-.copy { max-width: 520px; }
-.eyebrow {
-  margin: 0 0 18px;
-  font-family: var(--heading);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #9d9bc9;
+.roster-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 250px);
+  align-items: center;
+  gap: 64px;
+  max-width: 1080px;
 }
+.roster-copy { text-align: center; max-width: 440px; margin-inline: auto; }
+.roster-copy h2 span { display: block; }
+.roster .pillar {
+  height: 640px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+.copy { max-width: 520px; }
 .copy h2, .setup h2 {
   font-family: var(--heading);
   font-weight: 800;
@@ -368,19 +372,207 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   to { transform: translate3d(0, 0, 0); }
 }
 @media (hover: hover) {
-  .pillars:hover .pillar-track { animation-play-state: paused; }
+  .pillar:hover .pillar-track { animation-play-state: paused; }
 }
 
 
 /* Roster section */
 .roster { padding-block: 56px 40px; overflow-x: clip; }
-.roster .pillars { height: 640px; }
 
-/* Setup CTA */
-.setup { padding-block: 100px 108px; text-align: center; }
-.setup h2 { margin-bottom: 14px; }
-.setup p { margin: 0 auto 34px; max-width: 44em; font-size: 17px; color: #b9b7d8; }
-.setup .cta { justify-content: center; }
+/* Setup CTA banner */
+.setup { padding-block: 170px 96px; }
+.cta-banner {
+  position: relative;
+  max-width: 1080px;
+  margin-inline: auto;
+  min-height: 340px;
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  align-items: center;
+  border-radius: 24px;
+  border: 1px solid rgba(169, 168, 214, 0.22);
+  background:
+    linear-gradient(115deg, #2b1c48 0%, #312155 55%, #382660 100%);
+  box-shadow: 0 30px 60px rgba(8, 4, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  clip-path: inset(-160px 0 0 0 round 0 0 24px 24px);
+  isolation: isolate;
+}
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035) 0 42%, rgba(255, 255, 255, 0) 42%);
+  pointer-events: none;
+}
+.cta-copy { padding: 56px 24px 56px 64px; }
+.cta-copy h2 {
+  font-family: var(--heading);
+  font-weight: 800;
+  font-size: clamp(32px, 3.4vw, 46px);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 16px;
+  color: #fff;
+}
+.cta-copy p { margin: 0 0 32px; max-width: 30em; font-size: 17px; line-height: 1.65; color: #c9c6e4; }
+.cta-copy code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: #ece8ff;
+  background: rgba(169, 168, 214, 0.12);
+  border: 1px solid rgba(169, 168, 214, 0.28);
+}
+.cta-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.btn-discord { gap: 10px; padding: 14px 24px; }
+.btn-discord svg { flex: none; }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 24px;
+  border-radius: 10px;
+  border: 1px solid rgba(169, 168, 214, 0.35);
+  background: rgba(20, 12, 38, 0.28);
+  color: #ece9f8;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 16px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-ghost:hover { background: rgba(169, 168, 214, 0.12); border-color: rgba(169, 168, 214, 0.6); color: #fff; }
+.cta-cards { position: relative; align-self: stretch; min-height: 340px; }
+.cta-cards img {
+  position: absolute;
+  filter: drop-shadow(8px 14px 0 rgba(16, 8, 32, 0.35)) drop-shadow(0 18px 26px rgba(8, 4, 18, 0.4));
+}
+.cta-cards .cc1 { width: 64%; left: -2%; bottom: 0%; rotate: -12deg; z-index: 1; }
+.cta-cards .cc2 { width: 64%; right: -4%; bottom: 2%; rotate: 11deg; z-index: 2; }
+.cta-cards .cc3 { width: 76%; left: 12%; bottom: -4%; rotate: -2deg; z-index: 3; }
+
+/* Atmosphere below the hero */
+main { position: relative; overflow: clip; }
+.hero { position: relative; z-index: 1; }
+.evolution, .roster, .setup { position: relative; z-index: 1; }
+.atmos {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0; bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 22% at 78% 24%, rgba(118, 100, 176, 0.26), rgba(118, 100, 176, 0) 70%),
+    radial-gradient(ellipse 55% 20% at 30% 62%, rgba(118, 100, 176, 0.22), rgba(118, 100, 176, 0) 70%),
+    radial-gradient(ellipse 50% 16% at 60% 92%, rgba(130, 104, 190, 0.16), rgba(130, 104, 190, 0) 70%),
+    linear-gradient(168deg,
+      #181129 0%, #181129 14%,
+      #1e1536 26%, #1e1536 40%,
+      #181129 50%,
+      #1c1332 62%, #1c1332 74%,
+      #160f26 86%, #160f26 100%);
+}
+.atmos-stars { position: absolute; left: 0; right: 0; top: 0; height: 50%; }
+.atmos-stars.s1 {
+  background-image:
+    radial-gradient(1.4px 1.4px at 33.1% 16.5%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 33.1% 116.5%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 64.5% 9.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 64.5% 109.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 53.4% 37.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 53.4% 137.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 7.6% 50.7%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 7.6% 150.7%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 5.6% 43.6%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 5.6% 143.6%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 8.7% 10.7%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 8.7% 110.7%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 42.8% 81.4%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 42.8% 181.4%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 13.9% 23.4%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 13.9% 123.4%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 62.2% 93.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 62.2% 193.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 57.4% 40.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 57.4% 140.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 95.7% 6.5%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 95.7% 106.5%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 84.4% 29.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 84.4% 129.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 15.8% 13.3%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 15.8% 113.3%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 31.6% 80.3%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 31.6% 180.3%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 19.3% 57.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 19.3% 157.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 63.3% 37.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 63.3% 137.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 54.6% 8.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 54.6% 108.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 7.7% 21.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 7.7% 121.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 67.3% 43.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 67.3% 143.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 32.2% 58.2%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 32.2% 158.2%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 45.5% 30.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 45.5% 130.8%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 78.3% 69.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 78.3% 169.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 25.4% 57.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 25.4% 157.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 52.4% 86.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 52.4% 186.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 72.0% 29.6%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 72.0% 129.6%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 96.1% 13.3%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 96.1% 113.3%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 42.1% 74.7%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 42.1% 174.7%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 16.6% 48.9%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 16.6% 148.9%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 5.8% 66.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 5.8% 166.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 75.4% 57.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
+    radial-gradient(1.4px 1.4px at 75.4% 157.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%);
+  animation: star-drift 90s linear infinite;
+}
+.atmos-stars.s2 {
+  background-image:
+    radial-gradient(2.2px 2.2px at 86.0% 32.1%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 86.0% 132.1%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 68.7% 59.1%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 68.7% 159.1%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 57.7% 45.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 57.7% 145.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 82.6% 92.7%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 82.6% 192.7%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 47.5% 65.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 47.5% 165.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 7.8% 69.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 7.8% 169.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 64.1% 97.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 64.1% 197.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 80.9% 29.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 80.9% 129.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 39.0% 66.2%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 39.0% 166.2%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 4.2% 46.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 4.2% 146.3%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 18.1% 13.2%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 18.1% 113.2%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 7.7% 75.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 7.7% 175.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 14.4% 25.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 14.4% 125.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 39.5% 85.7%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
+    radial-gradient(2.2px 2.2px at 39.5% 185.7%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%);
+  animation: star-drift 140s linear infinite;
+}
+@keyframes star-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); }
@@ -435,7 +627,17 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .copy { max-width: 600px; }
   .evo-grid .evo-col { margin-top: 8px; }
-  .pillars { height: 560px; max-width: 560px; width: 100%; }
+  .roster-grid { grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 36px 30px; }
+  .roster-copy { grid-column: 1 / -1; grid-row: 1; }
+  .roster .pillar { height: 560px; }
+  .cta-banner { grid-template-columns: minmax(0, 1fr); }
+  .cta-copy { padding: 48px 40px 0; text-align: center; }
+  .cta-copy p { margin-inline: auto; }
+  .cta-actions { justify-content: center; }
+  .cta-cards { width: min(480px, 100%); margin: 40px auto 0; min-height: 0; aspect-ratio: 480 / 350; }
+  .cta-cards .cc1 { width: 46%; left: 2%; bottom: -6%; }
+  .cta-cards .cc2 { width: 46%; right: 0%; bottom: -4%; }
+  .cta-cards .cc3 { width: 54%; left: 23%; bottom: -8%; }
   .setup { padding-block: 80px 88px; }
 }
 @media (max-width: 520px) {
@@ -457,13 +659,21 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   .evolution { padding-block: 72px 28px; }
   .roster { padding-block: 40px 12px; }
   .split { gap: 40px; }
-  .eyebrow { margin-bottom: 14px; }
-  .copy h2, .setup h2 { font-size: clamp(30px, 8.4vw, 38px); }
+    .copy h2, .setup h2 { font-size: clamp(30px, 8.4vw, 38px); }
   .lede { font-size: 16px; }
   .lede + .feat { margin-top: 32px; }
   .evo-stage { width: min(260px, 70vw); }
   .evo-caption { margin-top: 22px; }
-  .pillars { height: 420px; gap: 18px; }
+  .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+  .roster .pillar { height: 420px; }
+  .setup { padding-block: 72px 64px; }
+  .cta-banner { border-radius: 20px; }
+  .cta-copy { padding: 40px 22px 0; }
+  .cta-copy p { font-size: 16px; margin-bottom: 26px; }
+  .cta-cards { width: min(340px, 100%); margin-top: 30px; aspect-ratio: 340 / 250; }
+  .cta-cards .cc1 { width: 46%; left: 1%; }
+  .cta-cards .cc2 { width: 46%; right: -1%; }
+  .cta-cards .cc3 { width: 54%; left: 23%; }
   .pillar-group { gap: 18px; padding-bottom: 18px; }
   .setup { padding-block: 68px 72px; }
   .setup p { font-size: 16px; margin-bottom: 28px; }
@@ -475,5 +685,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   .evo-stage.is-evolving .evo-cards, .evo-stage.is-evolving .evo-flash, .evo-stage.is-evolving .evo-burst { animation: none; }
   .fan img { animation: none; }
   .pillar-track { animation: none !important; }
+  .atmos-stars { animation: none !important; }
   .pillar-down .pillar-track { transform: translate3d(0, -50%, 0); }
 }
