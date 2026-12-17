@@ -95,7 +95,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   display: inline-flex; align-items: center; justify-content: center;
   padding: 16px 30px;
   border-radius: 10px;
-  background: #c3b8fb;
+  background: #d3c8ff;
   color: #1d1136;
   border: 2px solid #1d1136;
   font-family: var(--heading);
@@ -105,7 +105,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   box-shadow: 4px 5px 0 #140c26, 0 16px 30px rgba(10, 5, 22, 0.35);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
-.btn:hover { background: #d4ccff; color: #1d1136; transform: translate(-1px, -2px); box-shadow: 6px 7px 0 #140c26, 0 18px 32px rgba(10, 5, 22, 0.4); }
+.btn:hover { background: #e3dbff; color: #1d1136; transform: translate(-1px, -2px); box-shadow: 6px 7px 0 #140c26, 0 18px 32px rgba(10, 5, 22, 0.4); }
 .btn:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #140c26, 0 6px 14px rgba(10, 5, 22, 0.3); }
 .quiet-link { font-weight: 600; font-size: 16px; color: #efedf0; text-shadow: 1px 2px 0 rgba(20, 12, 38, 0.6); }
 .quiet-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
@@ -118,13 +118,13 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   content: "";
   position: absolute;
   left: 50%; top: 50%;
-  width: 92%; height: 108%;
+  width: 96%; height: 118%;
   transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(closest-side, rgba(240, 232, 255, 0.55), rgba(214, 196, 255, 0.28) 46%, rgba(190, 160, 255, 0) 74%),
-    radial-gradient(closest-side at 62% 58%, rgba(255, 120, 150, 0.20), rgba(255, 120, 150, 0) 70%);
+    radial-gradient(closest-side, rgba(255, 252, 255, 0.80) 0%, rgba(242, 232, 255, 0.52) 44%, rgba(214, 194, 255, 0.16) 72%, rgba(214, 194, 255, 0) 100%),
+    radial-gradient(closest-side at 60% 56%, rgba(255, 110, 140, 0.22), rgba(255, 110, 140, 0) 62%);
 }
 .fan img {
   position: absolute;
