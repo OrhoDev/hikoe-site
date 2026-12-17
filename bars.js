@@ -15,7 +15,7 @@
     var dh = ih * scale;
     var ox = (hw - dw) / 2;
     var oy = (hh - dh) / 2;
-    bars.style.backgroundImage = 'url("assets/' + (m ? 'hero-bg-mobile-ext' : 'hero-bg-ext') + '.webp")';
+    bars.style.backgroundImage = 'url("assets/' + (m ? 'hero-bg-mobile-ext' : 'hero-bg-ext') + '.webp?v=15")';
     bars.style.backgroundSize = dw.toFixed(1) + 'px ' + (ext * scale).toFixed(1) + 'px';
     bars.style.backgroundPosition = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
 
