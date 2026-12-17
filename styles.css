@@ -52,46 +52,46 @@ body {
   pointer-events: none;
   width: 100%;
   aspect-ratio: 1920 / 760;
-  background: url("assets/hero-bg.webp?v=25") center top / 100% 100% no-repeat;
+  background: url("assets/hero-bg.webp?v=26") center top / 100% 100% no-repeat;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 34%,
-    rgba(0, 0, 0, 0.55) 58%,
-    rgba(0, 0, 0, 0.22) 76%,
-    rgba(0, 0, 0, 0.06) 90%,
+    #000 52%,
+    rgba(0, 0, 0, 0.78) 72%,
+    rgba(0, 0, 0, 0.45) 86%,
+    rgba(0, 0, 0, 0.16) 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 34%,
-    rgba(0, 0, 0, 0.55) 58%,
-    rgba(0, 0, 0, 0.22) 76%,
-    rgba(0, 0, 0, 0.06) 90%,
+    #000 52%,
+    rgba(0, 0, 0, 0.78) 72%,
+    rgba(0, 0, 0, 0.45) 86%,
+    rgba(0, 0, 0, 0.16) 95%,
     transparent 100%
   );
 }
 @media (max-width: 900px) {
   .page-wall {
     aspect-ratio: 900 / 1300;
-    background-image: url("assets/hero-bg-mobile.webp?v=25");
+    background-image: url("assets/hero-bg-mobile.webp?v=26");
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 30%,
-      rgba(0, 0, 0, 0.5) 52%,
-      rgba(0, 0, 0, 0.2) 72%,
-      rgba(0, 0, 0, 0.05) 88%,
+      #000 48%,
+      rgba(0, 0, 0, 0.75) 68%,
+      rgba(0, 0, 0, 0.4) 84%,
+      rgba(0, 0, 0, 0.14) 94%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 30%,
-      rgba(0, 0, 0, 0.5) 52%,
-      rgba(0, 0, 0, 0.2) 72%,
-      rgba(0, 0, 0, 0.05) 88%,
+      #000 48%,
+      rgba(0, 0, 0, 0.75) 68%,
+      rgba(0, 0, 0, 0.4) 84%,
+      rgba(0, 0, 0, 0.14) 94%,
       transparent 100%
     );
   }
