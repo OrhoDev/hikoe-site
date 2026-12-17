@@ -11,9 +11,9 @@
     { key: 'ethereal', name: 'Ethereal' },
   ];
   const LAST = TIERS.length - 1;
-  const STEP_MS = 2200;
-  const FADE_MS = 420;
-  const PAUSE_AFTER_PICK_MS = 6000;
+  const STEP_MS = 1050;
+  const ETHEREAL_HOLD_MS = 1600;
+  const FADE_MS = 180;
   const src = (i) => 'assets/cards/gojo-' + TIERS[i].key + '.webp';
 
   const stage = evo.querySelector('.evo-stage');
@@ -21,57 +21,46 @@
   const back = evo.querySelector('.evo-card.is-back');
   const fill = evo.querySelector('.ki-fill');
   const nameEl = evo.querySelector('.evo-name');
-  const stepEl = evo.querySelector('.evo-step');
-  const buttons = [...evo.querySelectorAll('.evo-picker button')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let current = LAST;
   let timer = null;
-  let resumeTimer = null;
   let fadeTimer = null;
-  let visible = true;
+  let visible = false;
   let token = 0;
 
   TIERS.forEach((_, i) => { const im = new Image(); im.src = src(i); });
 
   const level = (i) => (i / LAST) * 100;
 
-  function setWidth(pct, animate) {
-    if (!animate || reduceMotion.matches) {
-      fill.style.transition = 'none';
-      fill.style.width = pct + '%';
-      void fill.offsetWidth;
-      fill.style.transition = '';
-      return;
-    }
-    fill.style.transition = '';
+  function setWidth(pct) {
+    fill.style.transition = 'none';
     fill.style.width = pct + '%';
+    void fill.offsetWidth;
+    fill.style.transition = '';
   }
 
-  // Charge the Ki bar from this tier's level toward the next one over the step.
-  function charge() {
-    setWidth(level(current), false);
+  // Charge the hairline from this tier's level toward the next one.
+  function charge(ms) {
+    setWidth(level(current));
     if (current === LAST || reduceMotion.matches) return;
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      fill.style.transition = 'width ' + STEP_MS + 'ms linear';
+      fill.style.transition = 'width ' + ms + 'ms linear';
       fill.style.width = level(current + 1) + '%';
     }));
   }
 
-  function paintLabels() {
+  function paint() {
     evo.dataset.tier = String(current);
     nameEl.textContent = TIERS[current].name;
-    stepEl.textContent = (current + 1) + ' / ' + TIERS.length;
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === current ? 'true' : 'false'));
     front.alt = 'Satoru Gojo card, ' + TIERS[current].name + ' tier';
   }
 
   function show(next, done) {
     const my = ++token;
     clearTimeout(fadeTimer);
-    const incoming = src(next);
     const pre = new Image();
-    pre.src = incoming;
+    pre.src = src(next);
     const ready = pre.decode ? pre.decode().catch(() => {}) : Promise.resolve();
     ready.then(() => {
       if (my !== token) return;
@@ -79,14 +68,13 @@
       back.style.opacity = '1';
       front.style.transition = 'none';
       front.style.opacity = '0';
-      front.src = incoming;
+      front.src = src(next);
       const prev = current;
       current = next;
-      paintLabels();
-      if (next === 0 && prev === LAST) setWidth(0, false);
-      else setWidth(level(next), true);
-
-      const reveal = () => {
+      paint();
+      if (next === 0 && prev === LAST) setWidth(0);
+      else setWidth(level(next));
+      requestAnimationFrame(() => {
         if (my !== token) return;
         front.style.transition = '';
         front.style.opacity = '1';
@@ -95,37 +83,27 @@
           void stage.offsetWidth;
           stage.classList.add('is-evolving');
         }
-        fadeTimer = setTimeout(() => { if (my === token) back.style.opacity = '0'; }, FADE_MS + 80);
+        fadeTimer = setTimeout(() => { if (my === token) back.style.opacity = '0'; }, FADE_MS + 40);
         if (done) done();
-      };
-      requestAnimationFrame(reveal);
+      });
     });
   }
 
   function schedule() {
     clearTimeout(timer);
     if (!visible || document.hidden) return;
-    charge();
+    const wait = current === LAST ? ETHEREAL_HOLD_MS : STEP_MS;
+    charge(STEP_MS);
     timer = setTimeout(() => {
       show((current + 1) % TIERS.length, schedule);
-    }, STEP_MS);
+    }, wait);
   }
-
-  buttons.forEach((b, i) => {
-    b.addEventListener('click', () => {
-      clearTimeout(timer);
-      clearTimeout(resumeTimer);
-      if (i !== current) show(i, null);
-      else setWidth(level(current), false);
-      resumeTimer = setTimeout(schedule, PAUSE_AFTER_PICK_MS);
-    });
-  });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
-      if (visible) schedule(); else { clearTimeout(timer); setWidth(level(current), false); }
-    }, { threshold: 0.35 }).observe(evo);
+      if (visible) schedule(); else { clearTimeout(timer); setWidth(level(current)); }
+    }, { threshold: 0.3 }).observe(evo);
   } else {
     visible = true;
   }
@@ -134,14 +112,11 @@
   });
 
   // Start the story at Base.
-  const begin = () => {
-    front.style.transition = 'none';
-    front.src = src(0);
-    current = 0;
-    paintLabels();
-    setWidth(0, false);
-    const start = () => { front.style.transition = ''; schedule(); };
-    if (front.decode) front.decode().then(start, start); else start();
-  };
-  begin();
+  front.style.transition = 'none';
+  front.src = src(0);
+  current = 0;
+  paint();
+  setWidth(0);
+  const start = () => { front.style.transition = ''; schedule(); };
+  if (front.decode) front.decode().then(start, start); else start();
 })();
