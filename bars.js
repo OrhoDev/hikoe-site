@@ -19,21 +19,19 @@
     bars.style.backgroundSize = dw.toFixed(1) + 'px ' + (ext * scale).toFixed(1) + 'px';
     bars.style.backgroundPosition = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
 
-    // Soften the baked floor line: start dissolving before hero bottom,
-    // then fall off like light beams instead of a hard cut.
+    // Seamless at the hero's bottom edge, then ease the beams out like fading light.
     var bottom = hero.offsetTop + hh;
-    var lead = m ? 180 : 260;
-    var fade = m ? 1200 : 1700;
-    var start = Math.max(0, bottom - lead);
+    var fade = m ? 1000 : 1300;
+    bars.style.setProperty('--hb', bottom + 'px');
     var mask = [
       'linear-gradient(to bottom',
       'rgba(0,0,0,1) 0',
-      'rgba(0,0,0,1) ' + start + 'px',
-      'rgba(0,0,0,0.72) ' + (start + fade * 0.14).toFixed(0) + 'px',
-      'rgba(0,0,0,0.42) ' + (start + fade * 0.32).toFixed(0) + 'px',
-      'rgba(0,0,0,0.2) ' + (start + fade * 0.52).toFixed(0) + 'px',
-      'rgba(0,0,0,0.08) ' + (start + fade * 0.74).toFixed(0) + 'px',
-      'rgba(0,0,0,0) ' + (start + fade).toFixed(0) + 'px)'
+      'rgba(0,0,0,1) ' + bottom + 'px',
+      'rgba(0,0,0,0.84) ' + (bottom + fade * 0.09).toFixed(0) + 'px',
+      'rgba(0,0,0,0.6) ' + (bottom + fade * 0.24).toFixed(0) + 'px',
+      'rgba(0,0,0,0.34) ' + (bottom + fade * 0.44).toFixed(0) + 'px',
+      'rgba(0,0,0,0.15) ' + (bottom + fade * 0.68).toFixed(0) + 'px',
+      'rgba(0,0,0,0) ' + (bottom + fade).toFixed(0) + 'px)'
     ].join(', ');
     bars.style.webkitMaskImage = mask;
     bars.style.maskImage = mask;
