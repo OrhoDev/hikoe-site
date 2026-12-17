@@ -41,54 +41,62 @@ body {
   -webkit-font-smoothing: antialiased;
   background: transparent;
 }
-/* One wallpaper in page space (not viewport). Mask fades it out by Evolve/roster. */
+/* One wallpaper in page space (not viewport). Mask fades it out past Evolve. */
 .page-wall {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 1700px;
+  height: 1950px;
   z-index: 0;
   pointer-events: none;
-  background: url("assets/hero-bg.webp?v=21") center top / cover no-repeat;
+  background: url("assets/hero-bg.webp?v=22") center top / cover no-repeat;
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0,
-    #000 420px,
-    rgba(0, 0, 0, 0.55) 760px,
-    rgba(0, 0, 0, 0.22) 1100px,
-    transparent 1500px
+    #000 460px,
+    rgba(0, 0, 0, 0.58) 860px,
+    rgba(0, 0, 0, 0.28) 1280px,
+    rgba(0, 0, 0, 0.1) 1580px,
+    transparent 1780px
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0,
-    #000 420px,
-    rgba(0, 0, 0, 0.55) 760px,
-    rgba(0, 0, 0, 0.22) 1100px,
-    transparent 1500px
+    #000 460px,
+    rgba(0, 0, 0, 0.58) 860px,
+    rgba(0, 0, 0, 0.28) 1280px,
+    rgba(0, 0, 0, 0.1) 1580px,
+    transparent 1780px
   );
 }
 @media (max-width: 900px) {
   .page-wall {
-    height: 1400px;
-    background-image: url("assets/hero-bg-mobile.webp?v=21");
+    height: 1600px;
+    background-image: url("assets/hero-bg-mobile.webp?v=22");
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0,
-      #000 360px,
-      rgba(0, 0, 0, 0.5) 640px,
-      rgba(0, 0, 0, 0.18) 960px,
-      transparent 1250px
+      #000 380px,
+      rgba(0, 0, 0, 0.52) 720px,
+      rgba(0, 0, 0, 0.24) 1080px,
+      rgba(0, 0, 0, 0.08) 1320px,
+      transparent 1480px
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0,
-      #000 360px,
-      rgba(0, 0, 0, 0.5) 640px,
-      rgba(0, 0, 0, 0.18) 960px,
-      transparent 1250px
+      #000 380px,
+      rgba(0, 0, 0, 0.52) 720px,
+      rgba(0, 0, 0, 0.24) 1080px,
+      rgba(0, 0, 0, 0.08) 1320px,
+      transparent 1480px
     );
   }
+}
+::selection {
+  background: rgba(179, 154, 255, 0.35);
+  color: #fff;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
@@ -123,6 +131,16 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 .topnav a:hover { color: #fff; background: rgba(169, 168, 214, 0.1); }
+.topnav a[href*="discord"] {
+  color: #d8d6ee;
+  border-color: rgba(169, 168, 214, 0.28);
+  background: rgba(169, 168, 214, 0.06);
+}
+.topnav a[href*="discord"]:hover {
+  color: #fff;
+  border-color: rgba(169, 168, 214, 0.45);
+  background: rgba(169, 168, 214, 0.12);
+}
 .topnav a[href*="whop"] {
   color: #1d1136;
   background: #d3c8ff;
@@ -303,11 +321,11 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   content: "";
   position: absolute;
   left: 50%; top: 46%;
-  width: 150%; height: 110%;
+  width: 140%; height: 100%;
   transform: translate(-50%, -50%);
   z-index: -2;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(98, 86, 144, 0.34), rgba(98, 86, 144, 0.14) 55%, rgba(98, 86, 144, 0) 100%);
+  background: radial-gradient(closest-side, rgba(98, 86, 144, 0.22), rgba(98, 86, 144, 0.08) 55%, rgba(98, 86, 144, 0) 100%);
 }
 .evo-caption {
   margin: 26px 0 0;
@@ -469,7 +487,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .roster { padding-block: 56px 40px; overflow-x: clip; }
 
 /* Setup CTA banner */
-.setup { padding-block: 170px 96px; }
+.setup { padding-block: 140px 96px; }
 .setup .wrap { width: min(1280px, 100% - 48px); }
 .cta-banner {
   position: relative;
@@ -536,9 +554,9 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   position: absolute;
   filter: drop-shadow(7px 12px 0 rgba(16, 8, 32, 0.32)) drop-shadow(0 16px 22px rgba(8, 4, 18, 0.36));
 }
-.cta-cards .cc1 { width: 52%; left: 4%; bottom: 6%; rotate: -11deg; z-index: 1; }
-.cta-cards .cc2 { width: 52%; right: 2%; bottom: 8%; rotate: 10deg; z-index: 2; }
-.cta-cards .cc3 { width: 62%; left: 18%; bottom: 2%; rotate: -2deg; z-index: 3; }
+.cta-cards .cc1 { width: 48%; left: 6%; bottom: 8%; rotate: -10deg; z-index: 1; }
+.cta-cards .cc2 { width: 48%; right: 4%; bottom: 10%; rotate: 9deg; z-index: 2; }
+.cta-cards .cc3 { width: 56%; left: 20%; bottom: 4%; rotate: -2deg; z-index: 3; }
 
 /* Soft star dust only — no competing purple wash */
 main { position: relative; z-index: 1; overflow: clip; }
@@ -747,7 +765,7 @@ main { position: relative; z-index: 1; overflow: clip; }
   .evolution { padding-block: 72px 28px; }
   .roster { padding-block: 40px 12px; }
   .split { gap: 40px; }
-    .copy h2, .setup h2 { font-size: clamp(30px, 8.4vw, 38px); }
+  .copy h2, .setup h2 { font-size: clamp(30px, 8.4vw, 38px); }
   .lede { font-size: 16px; }
   .lede + .feat { margin-top: 32px; }
   .evo-stage { width: min(260px, 70vw); }
