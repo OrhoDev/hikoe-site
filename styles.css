@@ -361,8 +361,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   width: 100%;
   filter: drop-shadow(0 12px 18px rgba(8, 4, 18, 0.4));
 }
-.pillar-up .pillar-track { animation: pillar-up 52s linear infinite; }
-.pillar-down .pillar-track { animation: pillar-down 58s linear infinite; }
+.pillar-up .pillar-track { animation: pillar-up 86s linear infinite; }
+.pillar-down .pillar-track { animation: pillar-down 96s linear infinite; }
 @keyframes pillar-up {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(0, -50%, 0); }
@@ -381,11 +381,12 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 
 /* Setup CTA banner */
 .setup { padding-block: 170px 96px; }
+.setup .wrap { width: min(1280px, 100% - 48px); }
 .cta-banner {
   position: relative;
-  max-width: 1080px;
+  max-width: 1280px;
   margin-inline: auto;
-  min-height: 340px;
+  min-height: 360px;
   display: grid;
   grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
   align-items: center;
@@ -405,7 +406,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.035) 0 42%, rgba(255, 255, 255, 0) 42%);
   pointer-events: none;
 }
-.cta-copy { padding: 56px 24px 56px 64px; }
+.cta-copy { padding: 64px 48px 64px 80px; }
 .cta-copy h2 {
   font-family: var(--heading);
   font-weight: 800;
@@ -449,6 +450,18 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards .cc1 { width: 64%; left: -2%; bottom: 0%; rotate: -12deg; z-index: 1; }
 .cta-cards .cc2 { width: 64%; right: -4%; bottom: 2%; rotate: 11deg; z-index: 2; }
 .cta-cards .cc3 { width: 76%; left: 12%; bottom: -4%; rotate: -2deg; z-index: 3; }
+
+/* Hero bars continuing down the page, fading out */
+.bars {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  height: 2400px;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+}
 
 /* Atmosphere below the hero */
 main { position: relative; overflow: clip; }
