@@ -27,7 +27,10 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--ink);
+}
 body {
   margin: 0;
   color: var(--text);
@@ -35,7 +38,25 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  background-color: var(--ink);
+  background: transparent;
+  --wall-opacity: 1;
+}
+/* Wallpaper lives on body so main's overflow:clip can't trap it.
+   Opacity is driven by scroll in bars.js (--wall-opacity). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--wall-opacity);
+  background: url("assets/hero-bg.webp?v=20") center top / cover no-repeat;
+  transition: opacity 0.05s linear;
+}
+@media (max-width: 900px) {
+  body::before {
+    background-image: url("assets/hero-bg-mobile.webp?v=20");
+  }
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
@@ -487,44 +508,10 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards .cc2 { width: 52%; right: 2%; bottom: 8%; rotate: 10deg; z-index: 2; }
 .cta-cards .cc3 { width: 62%; left: 18%; bottom: 2%; rotate: -2deg; z-index: 3; }
 
-/* One wallpaper, full up top, easing out down the page into the ink base. */
-.bars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: url("assets/hero-bg.webp?v=19") center top / cover no-repeat;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 18%,
-    rgba(0, 0, 0, 0.72) 38%,
-    rgba(0, 0, 0, 0.38) 58%,
-    rgba(0, 0, 0, 0.14) 78%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 18%,
-    rgba(0, 0, 0, 0.72) 38%,
-    rgba(0, 0, 0, 0.38) 58%,
-    rgba(0, 0, 0, 0.14) 78%,
-    transparent 100%
-  );
-}
-@media (max-width: 900px) {
-  .bars {
-    position: absolute;
-    inset: auto;
-    left: 0; right: 0; top: 0;
-    height: 140vh;
-    background-image: url("assets/hero-bg-mobile.webp?v=19");
-  }
-}
+.bars { display: none; }
 
 /* Soft star dust only — no competing purple wash */
-main { position: relative; overflow: clip; }
+main { position: relative; z-index: 1; overflow: clip; }
 .hero { position: relative; z-index: 1; }
 .evolution, .roster, .setup { position: relative; z-index: 1; }
 .atmos {
@@ -640,6 +627,8 @@ main { position: relative; overflow: clip; }
 
 /* Footer */
 .site-footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid var(--line);
   background: rgba(24, 17, 41, 0.72);
   backdrop-filter: blur(10px);
