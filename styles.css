@@ -73,6 +73,27 @@ body {
     transparent 100%
   );
 }
+/* Guide pages keep the homepage art in view, including the long commands list. */
+body.guide .page-wall {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* Soften the light beams on the guide pages so the copy stays easy to read. */
+body.guide .page-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 13, 41, 0.12) 0%,
+    rgba(22, 13, 41, 0.16) 40%,
+    rgba(22, 13, 41, 0.36) 68%,
+    rgba(22, 13, 41, 0.44) 100%
+  );
+}
 @media (max-width: 900px) {
   .page-wall {
     height: 1180px;
@@ -96,6 +117,11 @@ body {
       rgba(0, 0, 0, 0.12) 84%,
       transparent 100%
     );
+  }
+  body.guide .page-wall {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 ::selection {
@@ -145,6 +171,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid transparent;
+  white-space: nowrap;
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 .topnav a:hover { color: #fff; background: rgba(169, 168, 214, 0.1); }
@@ -825,6 +852,26 @@ main { position: relative; z-index: 1; overflow: clip; }
 .prose > p:last-child a { color: var(--muted); text-decoration: none; }
 .prose > p:last-child a:hover { color: var(--text); }
 
+/* How-to and commands sit on the homepage wallpaper. Keep the copy bright on the light half. */
+body.guide .prose h1,
+body.guide .prose h2 {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(20, 12, 38, 0.45);
+}
+body.guide .prose .updated {
+  color: #d4d2ea;
+  text-shadow: 0 1px 12px rgba(20, 12, 38, 0.4);
+}
+body.guide .prose p,
+body.guide .prose li,
+body.guide .prose .callout strong {
+  color: #efedf0;
+  text-shadow: 0 1px 12px rgba(20, 12, 38, 0.35);
+}
+body.guide .prose a { color: #fff; }
+body.guide .prose > p:last-child a { color: #d4d2ea; }
+body.guide .prose > p:last-child a:hover { color: #fff; }
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-block: 56px 56px; }
@@ -857,12 +904,30 @@ main { position: relative; z-index: 1; overflow: clip; }
   .cta-cards .cc3 { width: 50%; left: 25%; bottom: -2%; }
   .setup { padding-block: 80px 88px; }
 }
+@media (max-width: 720px) {
+  .topbar .wrap {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+  .brand { flex: none; }
+  .topnav {
+    flex: 1 1 220px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .topnav a { padding: 7px 10px; font-size: 13px; }
+}
 @media (max-width: 520px) {
   .wrap { width: min(1160px, 100% - 40px); }
-  .topbar .wrap { height: 60px; }
+  .topbar .wrap { height: auto; min-height: 60px; }
   .brand img { width: 34px; height: 34px; }
   .topnav { gap: 4px; }
-  .topnav a { padding: 7px 12px; font-size: 13px; }
+  .topnav a { padding: 7px 10px; font-size: 13px; }
   .hero-grid { padding-block: 44px 44px; gap: 30px; }
   .hero h1 { font-size: clamp(27px, 8.3vw, 42px); margin-bottom: 18px; text-shadow: 3px 4px 0 var(--cel-shadow); }
   .hero p { font-size: 17px; margin-bottom: 30px; }

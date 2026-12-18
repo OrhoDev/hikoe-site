@@ -1,0 +1,34 @@
+# Hikoe
+
+> Anime cards on Discord that grow while you hang out with friends, mainly in voice, and a little slower in text.
+
+Hikoe never joins voice and never records audio. It only notices who is present so equipped cards can earn Ki.
+
+## Links
+
+- Site: https://orhodev.github.io/hikoe-site/
+- How to play: https://orhodev.github.io/hikoe-site/how-to-play.html
+- Commands: https://orhodev.github.io/hikoe-site/commands.html
+- Support: https://discord.gg/vVDNUeaT7r
+- VIP / Ether (Whop): https://whop.com/hikoe/
+- Invite: https://discord.com/oauth2/authorize?client_id=1458169762650521683&permissions=313344&scope=bot%20applications.commands&integration_type=0
+
+## What it is
+
+Collect anime cards, equip one, sit in voice with friends, and watch it climb Base → Awakened → Ascended → Radiant → Mythic → Ethereal. Not in voice? Chatting with friends in text still charges the card, just a little slower.
+
+## First session
+
+1. Set the drop channel with `/setup drops`.
+2. Pick a starter with `/starter`.
+3. `/drop`, claim a card, `/equip` it.
+4. Hang out in voice, or chat in text if that's how you hang. `/help` covers the rest.
+
+## Handy commands
+
+`/help` `/starter` `/drop` `/status` `/equip` `/reserve` `/trade` `/inventory` `/card` `/vip link` `/vip perks`
+
+## Notes
+
+- Payments go through Whop. Hikoe never stores card or bank details.
+- Prefer `/help` in Discord for exact numbers and cooldowns.
