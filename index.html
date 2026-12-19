@@ -10,12 +10,8 @@
   <link rel="preload" href="assets/fonts/inter.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/cards/gojo-base.webp" as="image" type="image/webp">
-  <link rel="preload" href="assets/cards/gojo-awakened.webp" as="image" type="image/webp">
-  <link rel="preload" href="assets/cards/gojo-ascended.webp" as="image" type="image/webp">
-  <link rel="preload" href="assets/cards/gojo-radiant.webp" as="image" type="image/webp">
-  <link rel="preload" href="assets/cards/gojo-mythic.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="preload" href="assets/cards/gojo-ethereal.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=35">
   <meta property="og:title" content="Hikoe | Collect anime cards. Evolve them in voice.">
   <meta property="og:description" content="Just hang out in Discord voice with friends and your cards pick up Ki on their own, evolving all the way to Ethereal.">
   <meta property="og:image" content="assets/icon.png">
@@ -24,7 +20,7 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="38" height="38"><span>Hikoe</span></a>
+      <a class="brand" href="index.html"><img src="assets/icon-76.webp" alt="" width="38" height="38"><span>Hikoe</span></a>
       <nav class="topnav" aria-label="Main">
         <a href="how-to-play.html">How to play</a>
         <a href="commands.html">Commands</a>
@@ -48,10 +44,10 @@
           </div>
         </div>
         <div class="fan" role="img" aria-label="Hikoe cards: Frieren in Base, Makima in Mythic, Satoru Gojo in Ethereal, and Levi Ackerman in Radiant">
-          <img class="f1" src="assets/cards/frieren-base.webp" alt="Frieren card, Base tier" width="800" height="1060">
-          <img class="f2" src="assets/cards/makima-mythic.webp" alt="Makima card, Mythic tier" width="800" height="1060">
-          <img class="f3" src="assets/cards/gojo-ethereal.webp" alt="Satoru Gojo card, Ethereal tier" width="800" height="1060" fetchpriority="high">
-          <img class="f4" src="assets/cards/levi-radiant.webp" alt="Levi Ackerman card, Radiant tier" width="800" height="1060">
+          <img class="f1" src="assets/cards/frieren-base.webp" alt="Frieren card, Base tier" width="800" height="1060" decoding="async">
+          <img class="f2" src="assets/cards/makima-mythic.webp" alt="Makima card, Mythic tier" width="800" height="1060" decoding="async">
+          <img class="f3" src="assets/cards/gojo-ethereal.webp" alt="Satoru Gojo card, Ethereal tier" width="800" height="1060" fetchpriority="high" decoding="async">
+          <img class="f4" src="assets/cards/levi-radiant.webp" alt="Levi Ackerman card, Radiant tier" width="800" height="1060" decoding="async">
         </div>
       </div>
     </section>
@@ -74,17 +70,17 @@
           </div>
         </div>
         <div class="evo-col">
-        <div class="evo" id="evo" data-tier="5">
+        <div class="evo" id="evo" data-tier="0">
           <div class="evo-stage">
             <div class="evo-aura" aria-hidden="true"></div>
             <div class="evo-burst" aria-hidden="true"></div>
             <div class="evo-cards">
-              <img class="evo-card is-back" src="assets/cards/gojo-base.webp" alt="" aria-hidden="true" width="800" height="1060">
-              <img class="evo-card is-front" src="assets/cards/gojo-ethereal.webp" alt="Satoru Gojo card, Ethereal tier" width="800" height="1060">
+              <img class="evo-card is-back" src="assets/cards/gojo-base.webp" alt="" aria-hidden="true" width="800" height="1060" loading="lazy" decoding="async">
+              <img class="evo-card is-front" src="assets/cards/gojo-base.webp" alt="Satoru Gojo card, Base tier" width="800" height="1060" loading="lazy" decoding="async">
             </div>
             <div class="evo-flash" aria-hidden="true"></div>
           </div>
-          <p class="evo-name">Ethereal</p>
+          <p class="evo-name">Base</p>
           <div class="ki" aria-hidden="true"><div class="ki-fill"></div></div>
         </div>
           <p class="evo-caption">Every tier here is a real Hikoe render.</p>
@@ -97,28 +93,28 @@
           <div class="pillar pillar-up">
             <div class="pillar-track">
             <div class="pillar-group">
-              <img src="assets/cards/cat-frieren-base.webp" alt="Frieren card, Base tier" width="800" height="1060">
-              <img src="assets/cards/cat-levi-radiant.webp" alt="Levi Ackerman card, Radiant tier" width="800" height="1060">
-              <img src="assets/cards/cat-ichigo-ascended.webp" alt="Ichigo Kurosaki card, Ascended tier" width="800" height="1060">
-              <img src="assets/cards/cat-luffy-mythic.webp" alt="Monkey D. Luffy card, Mythic tier" width="800" height="1060">
-              <img src="assets/cards/cat-edward-base.webp" alt="Edward Elric card, Base tier" width="800" height="1060">
-              <img src="assets/cards/cat-violet-mythic.webp" alt="Violet Evergarden card, Mythic tier" width="800" height="1060">
-              <img src="assets/cards/cat-rem-awakened.webp" alt="Rem card, Awakened tier" width="800" height="1060">
-              <img src="assets/cards/cat-goku-radiant.webp" alt="Son Goku card, Radiant tier" width="800" height="1060">
-              <img src="assets/cards/cat-itachi-ethereal.webp" alt="Itachi Uchiha card, Ethereal tier" width="800" height="1060">
-              <img src="assets/cards/cat-gojo-ethereal.webp" alt="Satoru Gojo card, Ethereal tier" width="800" height="1060">
+              <img src="assets/cards/sm/cat-frieren-base.webp" alt="Frieren card, Base tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-levi-radiant.webp" alt="Levi Ackerman card, Radiant tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-ichigo-ascended.webp" alt="Ichigo Kurosaki card, Ascended tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-luffy-mythic.webp" alt="Monkey D. Luffy card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-edward-base.webp" alt="Edward Elric card, Base tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-violet-mythic.webp" alt="Violet Evergarden card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-rem-awakened.webp" alt="Rem card, Awakened tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-goku-radiant.webp" alt="Son Goku card, Radiant tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-itachi-ethereal.webp" alt="Itachi Uchiha card, Ethereal tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-gojo-ethereal.webp" alt="Satoru Gojo card, Ethereal tier" width="400" height="530" loading="lazy" decoding="async">
             </div>
             <div class="pillar-group" aria-hidden="true">
-              <img src="assets/cards/cat-frieren-base.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-levi-radiant.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-ichigo-ascended.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-luffy-mythic.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-edward-base.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-violet-mythic.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-rem-awakened.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-goku-radiant.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-itachi-ethereal.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-gojo-ethereal.webp" alt="" width="800" height="1060">
+              <img src="assets/cards/sm/cat-frieren-base.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-levi-radiant.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-ichigo-ascended.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-luffy-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-edward-base.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-violet-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-rem-awakened.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-goku-radiant.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-itachi-ethereal.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-gojo-ethereal.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
             </div>
             </div>
           </div>
@@ -129,28 +125,28 @@
           <div class="pillar pillar-down">
             <div class="pillar-track">
             <div class="pillar-group">
-              <img src="assets/cards/cat-makima-mythic.webp" alt="Makima card, Mythic tier" width="800" height="1060">
-              <img src="assets/cards/cat-zoro-ascended.webp" alt="Roronoa Zoro card, Ascended tier" width="800" height="1060">
-              <img src="assets/cards/cat-kakashi-radiant.webp" alt="Kakashi Hatake card, Radiant tier" width="800" height="1060">
-              <img src="assets/cards/cat-jotaro-mythic.webp" alt="Jotaro Kujo card, Mythic tier" width="800" height="1060">
-              <img src="assets/cards/cat-spike-ascended.webp" alt="Spike Spiegel card, Ascended tier" width="800" height="1060">
-              <img src="assets/cards/cat-power-radiant.webp" alt="Power card, Radiant tier" width="800" height="1060">
-              <img src="assets/cards/cat-tanjiro-mythic.webp" alt="Tanjiro Kamado card, Mythic tier" width="800" height="1060">
-              <img src="assets/cards/cat-nezuko-mythic.webp" alt="Nezuko Kamado card, Mythic tier" width="800" height="1060">
-              <img src="assets/cards/cat-killua-radiant.webp" alt="Killua Zoldyck card, Radiant tier" width="800" height="1060">
-              <img src="assets/cards/cat-frieren-mythic.webp" alt="Frieren card, Mythic tier" width="800" height="1060">
+              <img src="assets/cards/sm/cat-makima-mythic.webp" alt="Makima card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-zoro-ascended.webp" alt="Roronoa Zoro card, Ascended tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-kakashi-radiant.webp" alt="Kakashi Hatake card, Radiant tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-jotaro-mythic.webp" alt="Jotaro Kujo card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-spike-ascended.webp" alt="Spike Spiegel card, Ascended tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-power-radiant.webp" alt="Power card, Radiant tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-tanjiro-mythic.webp" alt="Tanjiro Kamado card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-nezuko-mythic.webp" alt="Nezuko Kamado card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-killua-radiant.webp" alt="Killua Zoldyck card, Radiant tier" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-frieren-mythic.webp" alt="Frieren card, Mythic tier" width="400" height="530" loading="lazy" decoding="async">
             </div>
             <div class="pillar-group" aria-hidden="true">
-              <img src="assets/cards/cat-makima-mythic.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-zoro-ascended.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-kakashi-radiant.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-jotaro-mythic.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-spike-ascended.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-power-radiant.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-tanjiro-mythic.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-nezuko-mythic.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-killua-radiant.webp" alt="" width="800" height="1060">
-              <img src="assets/cards/cat-frieren-mythic.webp" alt="" width="800" height="1060">
+              <img src="assets/cards/sm/cat-makima-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-zoro-ascended.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-kakashi-radiant.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-jotaro-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-spike-ascended.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-power-radiant.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-tanjiro-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-nezuko-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-killua-radiant.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+              <img src="assets/cards/sm/cat-frieren-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
             </div>
             </div>
           </div>
@@ -169,9 +165,9 @@
             </div>
           </div>
           <div class="cta-cards" aria-hidden="true">
-            <img class="cc1" src="assets/cards/cat-killua-radiant.webp" alt="" width="800" height="1060">
-            <img class="cc2" src="assets/cards/cat-tanjiro-mythic.webp" alt="" width="800" height="1060">
-            <img class="cc3" src="assets/cards/cat-luffy-mythic.webp" alt="" width="800" height="1060">
+            <img class="cc1" src="assets/cards/sm/cat-killua-radiant.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+            <img class="cc2" src="assets/cards/sm/cat-tanjiro-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
+            <img class="cc3" src="assets/cards/sm/cat-luffy-mythic.webp" alt="" width="400" height="530" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -194,6 +190,6 @@
     </div>
   </footer>
   <script src="evolution.js" defer></script>
-  <script src="bars.js?v=31" defer></script>
+  <script src="bars.js?v=35" defer></script>
 </body>
 </html>

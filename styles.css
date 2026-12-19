@@ -140,11 +140,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(43, 28, 72, 0.72);
-  backdrop-filter: blur(22px) saturate(1.45);
-  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  background: rgba(43, 28, 72, 0.94);
   border-bottom: 1px solid rgba(189, 172, 255, 0.2);
-  box-shadow: 0 10px 28px rgba(8, 4, 18, 0.22);
   box-shadow: 0 12px 32px rgba(8, 4, 18, 0.28);
 }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
@@ -312,11 +309,10 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .fan img {
   position: absolute;
   width: 40%;
-  filter: drop-shadow(5px 9px 0 rgba(20, 12, 38, 0.26)) drop-shadow(0 22px 32px rgba(12, 6, 26, 0.44));
+  filter: drop-shadow(0 16px 24px rgba(12, 6, 26, 0.4));
   transition: transform 0.28s cubic-bezier(.2,.8,.2,1), filter 0.28s ease;
   rotate: var(--r);
   animation: bob 6.5s ease-in-out infinite;
-  will-change: transform;
 }
 .fan .f1 { left: 2%;    top: 14%; z-index: 1; --r: -10deg; animation-delay: -0.4s; }
 .fan .f2 { left: 22%;   top: 4%;  z-index: 2; --r: -3.5deg; animation-delay: -2.1s; animation-duration: 7.2s; }
@@ -331,7 +327,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
     animation-play-state: paused;
     translate: 0 0;
     transform: translateY(-18px) scale(1.07);
-    filter: drop-shadow(5px 14px 0 rgba(20, 12, 38, 0.3)) drop-shadow(0 28px 38px rgba(12, 6, 26, 0.52));
+    filter: drop-shadow(0 20px 28px rgba(12, 6, 26, 0.48));
     z-index: 6;
   }
 }
@@ -568,7 +564,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
   mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 .pillar { position: relative; overflow: hidden; }
-.pillar-track { display: flex; flex-direction: column; will-change: transform; }
+.pillar-track { display: flex; flex-direction: column; }
+.roster.is-idle .pillar-track { animation-play-state: paused; }
 .pillar-group {
   display: flex;
   flex-direction: column;
@@ -577,11 +574,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 }
 .pillar-group img {
   width: 100%;
-  filter: drop-shadow(0 14px 22px rgba(8, 4, 18, 0.46));
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
-@media (hover: hover) {
-  .pillar:hover .pillar-group img { filter: drop-shadow(0 18px 26px rgba(8, 4, 18, 0.55)); }
 }
 .pillar-up .pillar-track { animation: pillar-up 86s linear infinite; }
 .pillar-down .pillar-track { animation: pillar-down 96s linear infinite; }
@@ -680,8 +672,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid #f3f1ff; outline-offset
 .cta-cards { position: relative; align-self: stretch; min-height: 300px; }
 .cta-cards img {
   position: absolute;
-  filter: drop-shadow(7px 12px 0 rgba(16, 8, 32, 0.32)) drop-shadow(0 18px 26px rgba(8, 4, 18, 0.4));
-  transition: transform 0.25s ease, filter 0.25s ease;
+  filter: drop-shadow(0 14px 20px rgba(8, 4, 18, 0.38));
+  transition: transform 0.25s ease;
 }
 @media (hover: hover) {
   .cta-cards:hover img { transform: translateY(-4px); }
@@ -766,7 +758,6 @@ main { position: relative; z-index: 1; overflow: clip; }
     radial-gradient(1.4px 1.4px at 5.8% 166.1%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
     radial-gradient(1.4px 1.4px at 75.4% 57.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%),
     radial-gradient(1.4px 1.4px at 75.4% 157.0%, rgba(226, 220, 255, 0.6), rgba(0,0,0,0) 100%);
-  animation: star-drift 90s linear infinite;
 }
 .atmos-stars.s2 {
   background-image:
@@ -798,11 +789,6 @@ main { position: relative; z-index: 1; overflow: clip; }
     radial-gradient(2.2px 2.2px at 14.4% 125.8%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
     radial-gradient(2.2px 2.2px at 39.5% 85.7%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%),
     radial-gradient(2.2px 2.2px at 39.5% 185.7%, rgba(200, 184, 255, 0.42), rgba(0,0,0,0) 100%);
-  animation: star-drift 140s linear infinite;
-}
-@keyframes star-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -50%, 0); }
 }
 
 /* Footer */
@@ -810,9 +796,7 @@ main { position: relative; z-index: 1; overflow: clip; }
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--line);
-  background: rgba(24, 17, 41, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #181129;
 }
 .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; padding-block: 20px; flex-wrap: wrap; }
 .foot-brand { font-family: var(--heading); font-weight: 800; font-size: 16px; color: var(--text); }
@@ -968,6 +952,11 @@ body.guide .prose > p:last-child a:hover { color: #fff; }
   .evo-stage.is-evolving .evo-cards, .evo-stage.is-evolving .evo-flash, .evo-stage.is-evolving .evo-burst { animation: none; }
   .fan img, .fan::before, .evo-aura { animation: none; }
   .pillar-track { animation: none !important; }
-  .atmos-stars { animation: none !important; }
   .pillar-down .pillar-track { transform: translate3d(0, -50%, 0); }
+}
+body.motion-paused .fan img,
+body.motion-paused .fan::before,
+body.motion-paused .evo-aura,
+body.motion-paused .pillar-track {
+  animation-play-state: paused;
 }
