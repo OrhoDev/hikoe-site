@@ -14,7 +14,7 @@ Hikoe never joins voice and never records audio. It only notices who is present 
 
 ## What it is
 
-Collect anime cards, equip one, sit in voice with friends, and watch it climb Base → Awakened → Ascended → Radiant → Mythic → Ethereal. Not in voice? Chatting with friends in text still charges the card, just a little slower.
+Collect anime cards, equip one, sit in voice with friends, and watch it climb Base → Awakened → Ascended → Radiant → Mythic → Ethereal. Not in voice? Chatting with friends in text still charges the card, just a little slower. Ki builds quietly. A tier-up posts in the server and pings the owner. If `/setup announce` was never set, that post uses the drops channel. An empty announce turns posts off.
 
 ## First session
 
@@ -30,4 +30,5 @@ Collect anime cards, equip one, sit in voice with friends, and watch it climb Ba
 ## Notes
 
 - Trade unlocks after play, not on day one. Crews are optional.
+- `/status` shows progress. `/card` shows a card. `/stamina` and `/showcase` are not commands.
 - Prefer `/help` in Discord for exact numbers and cooldowns.
