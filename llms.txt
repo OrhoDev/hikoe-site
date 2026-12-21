@@ -9,6 +9,7 @@ Hikoe never joins voice and never records audio. It only notices who is present 
 - Site: https://orhodev.github.io/hikoe-site/
 - How to play: https://orhodev.github.io/hikoe-site/how-to-play.html
 - Commands: https://orhodev.github.io/hikoe-site/commands.html
+- VIP and Ether packs: https://orhodev.github.io/hikoe-site/vip.html
 - Support: https://discord.gg/vVDNUeaT7r
 - Invite: https://discord.com/oauth2/authorize?client_id=1458169762650521683&permissions=313344&scope=bot%20applications.commands&integration_type=0
 
