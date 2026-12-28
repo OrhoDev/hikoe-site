@@ -29,7 +29,16 @@
   let visible = false;
   let token = 0;
 
-  TIERS.forEach((_, i) => { const im = new Image(); im.src = src(i); });
+  // Fetch the other tiers only once the section is close to the screen.
+  const preload = () => TIERS.forEach((_, i) => { const im = new Image(); im.src = src(i); });
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { near.disconnect(); preload(); }
+    }, { rootMargin: '100px' });
+    near.observe(evo);
+  } else {
+    preload();
+  }
 
   const level = (i) => (i / LAST) * 100;
 
